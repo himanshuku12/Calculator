@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="calculator-wrapper">
+      <div class="calculator-header">
+        <div class="calculator-title">
+          <h1><i class="fas fa-calculator"></i> QuantumCalc</h1>
+          <div class="memory-indicator">
+            <i class="fas fa-memory"></i>
+            <span id="memory-display">0</span>
+          </div>
+        </div>
+
+        <div class="calculator-modes">
+          <button class="mode-btn active" data-mode="basic">
+            <i class="fas fa-calculator"></i> Basic
+          </button>
+          <button class="mode-btn" data-mode="scientific">
+            <i class="fas fa-flask"></i> Scientific
+          </button>
+          <button class="mode-btn" id="history-toggle">
+            <i class="fas fa-history"></i> History
+          </button>
+        </div>
+      </div>
+
+      <div class="display-container">
+        <div class="calculation-display" id="calculation-display"></div>
+        <div class="result-display" id="result-display">0</div>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <!-- First Row: Memory Functions -->
+        <button
+          class="calculator-btn function-btn btn-glow"
+          data-action="memory-clear"
+        >
+          <i class="fas fa-backspace"></i> MC
+        </button>
+        <button
+          class="calculator-btn function-btn btn-glow"
+          data-action="memory-recall"
+        >
+          <i class="fas fa-redo"></i> MR
+        </button>
+        <button
+          class="calculator-btn function-btn btn-glow"
+          data-action="memory-add"
+        >
+          <i class="fas fa-plus-circle"></i> M+
+        </button>
+        <button
+          class="calculator-btn function-btn btn-glow"
+          data-action="memory-subtract"
+        >
+          <i class="fas fa-minus-circle"></i> M-
+        </button>
+
+        <!-- Second Row: Functions -->
+        <button
+          class="calculator-btn function-btn btn-glow"
+          data-action="clear"
+        >
+          <i class="fas fa-eraser"></i> C
+        </button>
+        <button
+          class="calculator-btn function-btn btn-glow"
+          data-action="clear-entry"
+        >
+          CE
+        </button>
+        <button
+          class="calculator-btn function-btn btn-glow"
+          data-action="backspace"
+        >
+          <i class="fas fa-backspace"></i>
+        </button>
+        <button class="calculator-btn operator-btn btn-glow" data-action="/">
+          ÷
+        </button>
+
+        <!-- Third Row -->
+        <button class="calculator-btn number-btn btn-glow" data-number="7">
+          7
+        </button>
+        <button class="calculator-btn number-btn btn-glow" data-number="8">
+          8
+        </button>
+        <button class="calculator-btn number-btn btn-glow" data-number="9">
+          9
+        </button>
+        <button class="calculator-btn operator-btn btn-glow" data-action="*">
+          ×
+        </button>
+
+        <!-- Fourth Row -->
+        <button class="calculator-btn number-btn btn-glow" data-number="4">
+          4
+        </button>
+        <button class="calculator-btn number-btn btn-glow" data-number="5">
+          5
+        </button>
+        <button class="calculator-btn number-btn btn-glow" data-number="6">
+          6
+        </button>
+        <button class="calculator-btn operator-btn btn-glow" data-action="-">
+          −
+        </button>
+
+        <!-- Fifth Row -->
+        <button class="calculator-btn number-btn btn-glow" data-number="1">
+          1
+        </button>
+        <button class="calculator-btn number-btn btn-glow" data-number="2">
+          2
+        </button>
+        <button class="calculator-btn number-btn btn-glow" data-number="3">
+          3
+        </button>
+        <button class="calculator-btn operator-btn btn-glow" data-action="+">
+          +
+        </button>
+
+        <!-- Sixth Row -->
+        <button
+          class="calculator-btn number-btn zero-btn btn-glow"
+          data-number="0"
+        >
+          0
+        </button>
+        <button class="calculator-btn function-btn btn-glow" data-action=".">
+          .
+        </button>
+        <button class="calculator-btn equals-btn btn-glow" data-action="=">
+          =
+        </button>
+
+        <!-- Scientific Functions (Hidden in Basic Mode) -->
+        <button
+          class="calculator-btn scientific-btn btn-glow"
+          data-action="sin"
+        >
+          sin
+        </button>
+        <button
+          class="calculator-btn scientific-btn btn-glow"
+          data-action="cos"
+        >
+          cos
+        </button>
+        <button
+          class="calculator-btn scientific-btn btn-glow"
+          data-action="tan"
+        >
+          tan
+        </button>
+        <button
+          class="calculator-btn scientific-btn btn-glow"
+          data-action="log"
+        >
+          log
+        </button>
+        <button class="calculator-btn scientific-btn btn-glow" data-action="ln">
+          ln
+        </button>
+        <button
+          class="calculator-btn scientific-btn btn-glow"
+          data-action="sqrt"
+        >
+          √
+        </button>
+        <button
+          class="calculator-btn scientific-btn btn-glow"
+          data-action="power"
+        >
+          x^y
+        </button>
+        <button
+          class="calculator-btn scientific-btn btn-glow"
+          data-action="factorial"
+        >
+          x!
+        </button>
+        <button class="calculator-btn scientific-btn btn-glow" data-action="pi">
+          π
+        </button>
+        <button class="calculator-btn scientific-btn btn-glow" data-action="e">
+          e
+        </button>
+        <button
+          class="calculator-btn scientific-btn btn-glow"
+          data-action="percent"
+        >
+          %
+        </button>
+        <button
+          class="calculator-btn scientific-btn btn-glow"
+          data-action="inverse"
+        >
+          1/x
+        </button>
+      </div>
+
+      <div class="history-panel" id="history-panel">
+        <div class="history-header">
+          <div class="history-title">
+            <i class="fas fa-history"></i> Calculation History
+          </div>
+          <div class="history-actions">
+            <button class="history-action-btn" id="clear-history">
+              <i class="fas fa-trash"></i> Clear
+            </button>
+            <button class="history-action-btn" id="close-history">
+              <i class="fas fa-times"></i> Close
+            </button>
+          </div>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="history-empty">No calculations yet</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
